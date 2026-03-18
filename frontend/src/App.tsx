@@ -1,4 +1,5 @@
 import { useState, useCallback, useRef, useEffect } from "react";
+import tavilyLogo from "./assets/logo.svg";
 import {
   Search,
   ArrowRight,
@@ -76,9 +77,9 @@ type Phase = "search" | "loading" | "report" | "error";
 /* ─── Constants ─────────────────────────────────────────────────────── */
 
 const EXAMPLES = [
-  "Jazz Pharmaceuticals",
-  "Takeda orexin program",
-  "Harmony Biosciences",
+  "Novo Nordisk GLP-1",
+  "Keytruda immunotherapy",
+  "Alzheimer's pipeline",
 ];
 
 function host(url: string) {
@@ -182,18 +183,17 @@ export default function App() {
         </div>
         <div className="relative flex flex-col items-center justify-center min-h-screen-dvh px-4 py-12"
           style={{ opacity: appeared ? 1 : 0, transform: appeared ? "translateY(0)" : "translateY(20px)", transition: "opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1)" }}>
-          <img src="/logo.svg" alt="Tavily" className="h-7 mb-8 opacity-80" />
-          <h1 className="text-center mb-3" style={{ color: "var(--color-black)" }}>Competitor Monitor</h1>
+          <h1 className="text-center mb-3" style={{ color: "var(--color-black)" }}>Pharma Intelligence</h1>
           <p className="text-center text-sm sm:text-base mb-10 max-w-md" style={{ color: "var(--color-black-60)" }}>
-            Enter a competitor name to get a full intelligence dossier
+            Real-time drug pipeline & competitive intelligence
           </p>
-          <div className="w-full max-w-lg glass rounded-[18px] p-5 sm:p-7">
+          <div className="w-full max-w-xl glass rounded-[18px] p-5 sm:p-7">
             <div className="relative mb-4">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4" style={{ color: "var(--color-black-40)" }} />
               <input type="text" value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && run()}
-                placeholder="Competitor name or drug program…"
+                placeholder="Company, drug, or therapeutic area…"
                 className="w-full pl-10 pr-4 py-3 rounded-[12px] border-none outline-none text-sm placeholder-dark"
                 style={{ background: "var(--color-black-5)", color: "var(--color-black)", minHeight: 44 }} />
             </div>
@@ -209,7 +209,7 @@ export default function App() {
             <button onClick={run} disabled={!subject.trim()}
               className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-medium transition-all cursor-pointer"
               style={{ background: subject.trim() ? "var(--color-black)" : "var(--color-black-20)", color: subject.trim() ? "var(--color-white)" : "var(--color-black-40)", border: "none" }}>
-              Run Scan <ArrowRight className="w-4 h-4" />
+              Analyze Pipeline <ArrowRight className="w-4 h-4" />
             </button>
           </div>
           <p className="mt-8 text-xs" style={{ color: "var(--color-black-40)" }}>Powered by Tavily Research API</p>
@@ -222,9 +222,9 @@ export default function App() {
 
   if (phase === "loading" || phase === "error") {
     const streams = [
-      { key: "overview",   icon: Building2,    label: "Company Overview" },
-      { key: "pipeline",   icon: FlaskConical,  label: "Pipeline & Regulatory" },
-      { key: "commercial", icon: Briefcase,     label: "Deals, Science & IP" },
+      { key: "overview",   icon: Building2,    label: "Pharma Profile" },
+      { key: "pipeline",   icon: FlaskConical,  label: "Drug Pipeline & FDA" },
+      { key: "commercial", icon: Briefcase,     label: "Deals, Patents & IP" },
     ];
 
     return (
@@ -234,7 +234,7 @@ export default function App() {
           <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, var(--color-background) 0%, rgba(254,252,245,0.85) 50%, var(--color-background) 100%)" }} />
         </div>
         <div className="relative flex flex-col items-center justify-center min-h-screen-dvh px-4 py-12">
-          <img src="/logo.svg" alt="Tavily" className="h-6 mb-8 opacity-60" />
+          <img src={tavilyLogo} alt="Tavily" className="h-6 mb-8 opacity-60" />
 
           {phase === "error" ? (
             <>
@@ -246,7 +246,7 @@ export default function App() {
             </>
           ) : (
             <>
-              <h2 className="text-xl font-semibold mb-1" style={{ color: "var(--color-black)" }}>Building dossier</h2>
+              <h2 className="text-xl font-semibold mb-1" style={{ color: "var(--color-black)" }}>Analyzing pipeline</h2>
               <p className="text-sm mb-8" style={{ color: "var(--color-black-60)" }}>{subject}</p>
 
               <div className="w-full max-w-sm glass rounded-[16px] p-5 space-y-3">
@@ -294,11 +294,11 @@ export default function App() {
           <button onClick={reset} className="flex items-center gap-1.5 text-sm cursor-pointer bg-transparent border-none" style={{ color: "var(--color-black-60)" }}>
             <ChevronLeft className="w-4 h-4" /> New Search
           </button>
-          <img src="/logo.svg" alt="Tavily" className="h-5" />
+          <img src={tavilyLogo} alt="Tavily" className="h-5" />
         </header>
 
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-          <p className="text-xs font-medium tracking-wider uppercase mb-2" style={{ color: "var(--color-primary-blue)" }}>Competitor Dossier</p>
+          <p className="text-xs font-medium tracking-wider uppercase mb-2" style={{ color: "var(--color-primary-blue)" }}>Drug Pipeline Report</p>
           <h1 className="text-2xl sm:text-3xl font-semibold mb-2" style={{ color: "var(--color-black)", letterSpacing: "-0.5px" }}>
             {report.company_name || report.query}
           </h1>
