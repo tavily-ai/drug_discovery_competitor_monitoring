@@ -6,6 +6,10 @@ Runs **3 parallel research calls** (company overview, pipeline & regulatory, com
 
 ![Demo screenshot](tavily_landscapes_edited_11.webp)
 
+### Demo
+
+[![Watch the demo](https://img.youtube.com/vi/uyn2Ulb5oac/maxresdefault.jpg)](https://www.youtube.com/watch?v=uyn2Ulb5oac)
+
 ## Features
 
 - **Structured output** — JSON schemas enforce consistent report sections across runs
